@@ -15,7 +15,7 @@ class TopBar(QFrame):
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
 
-        self.deviceLabel = QLabel("DEV-001")
+        self.deviceLabel = QLabel("Terminal-01")
         self.statusLabel = QLabel("🟢 Online")
         self.dateTimeLabel = QLabel()
 
