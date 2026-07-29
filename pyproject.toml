@@ -3,13 +3,14 @@ name = "face-terminal"
 version = "0.1.0"
 description = "Face Terminal"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = [
-    "opencv-python>=5.0.0.93",
+    "opencv-contrib-python>=5.0.0.93",
     "pydantic-settings>=2.11.0",
     "pyserial>=3.5",
     "pyside6>=6.10.3",
     "requests>=2.32.5",
+    "ultralytics>=8.4.108",
     "websockets>=15.0.1",
 ]
 

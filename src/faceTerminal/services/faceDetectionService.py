@@ -1,18 +1,55 @@
+from ultralytics import YOLO
+
 from faceTerminal.models.faceResult import FaceResult
 
 
 class FaceDetectionService:
-    def detect(self, frame):
+    def __init__(self):
 
-        height, width = frame.shape[:2]
+        self.model = YOLO("resources/models/yolov11n-face.pt")
 
-        return [
-            FaceResult(
-                x=width // 2 - 120,
-                y=height // 2 - 160,
-                width=240,
-                height=320,
-                confidence=0.98,
-                selected=True,
-            )
-        ]
+    def detect(self, frame) -> list[FaceResult]:
+
+        results = self.model.predict(
+            source=frame,
+            conf=0.7,
+            verbose=False,
+        )
+
+        faces: list[FaceResult] = []
+
+        for result in results:
+            if result.boxes is None:  # type: ignore
+                continue
+
+            for box in result.boxes:  # type: ignore
+                xyxy = box.xyxy.cpu().numpy()  # type: ignore
+
+                if len(xyxy) == 0:
+                    continue
+
+                x1, y1, x2, y2 = xyxy[0].astype(int)
+
+                confidence = float(box.conf.item())
+
+                faces.append(
+                    FaceResult(
+                        x=x1,
+                        y=y1,
+                        width=x2 - x1,
+                        height=y2 - y1,
+                        confidence=confidence,
+                    )
+                )
+
+        if not faces:
+            return []
+
+        bestFace = max(
+            faces,
+            key=lambda face: face.area * face.confidence,
+        )
+
+        bestFace.selected = True
+
+        return faces

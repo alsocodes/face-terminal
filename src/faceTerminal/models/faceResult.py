@@ -13,6 +13,12 @@ class FaceResult:
 
     selected: bool = False
 
+    stable: bool = False
+
+    quality: bool = False
+
+    qualityMessage: str = ""
+
     @property
     def area(self) -> int:
         return self.width * self.height
