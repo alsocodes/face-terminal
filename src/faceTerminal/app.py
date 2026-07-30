@@ -8,6 +8,7 @@ from faceTerminal.ui.mainWindow import MainWindow
 
 class FaceTerminalApp:
     def __init__(self):
+
         self.qtApp = QApplication(sys.argv)
 
         self.qtApp.setApplicationName("Face Terminal")

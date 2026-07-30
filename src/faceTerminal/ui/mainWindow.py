@@ -1,14 +1,8 @@
 from PySide6.QtCore import QSettings
-from PySide6.QtWidgets import (
-    QMainWindow,
-    QVBoxLayout,
-    QWidget,
-)
+from PySide6.QtWidgets import QMainWindow
 
 from faceTerminal.config.theme import Theme
 from faceTerminal.ui.widgets.cameraView import CameraView
-from faceTerminal.ui.widgets.footerBar import FooterBar
-from faceTerminal.ui.widgets.topBar import TopBar
 
 
 class MainWindow(QMainWindow):
@@ -29,25 +23,11 @@ class MainWindow(QMainWindow):
 
     def buildUi(self):
 
-        root = QWidget()
-        self.setCentralWidget(root)
-
-        layout = QVBoxLayout(root)
-        layout.setContentsMargins(
-            Theme.Layout.margin,
-            Theme.Layout.margin,
-            Theme.Layout.margin,
-            Theme.Layout.margin,
-        )
-        layout.setSpacing(Theme.Layout.spacing)
-
-        self.topBar = TopBar()
+        # The camera view fills the entire window; every screen (idle
+        # wallpaper, camera chrome, server/result card) is an overlay
+        # layer it manages internally -- no boxy panels/margins.
         self.cameraView = CameraView()
-        self.footerBar = FooterBar()
-
-        layout.addWidget(self.topBar, 1)
-        layout.addWidget(self.cameraView, 20)
-        layout.addWidget(self.footerBar, 2)
+        self.setCentralWidget(self.cameraView)
 
     def applyTheme(self):
 
@@ -57,15 +37,17 @@ class MainWindow(QMainWindow):
                 background: {Theme.Colors.background};
             }}
 
+            QWidget {{
+                font-family: "{Theme.Font.family}";
+            }}
+
             QLabel {{
                 color: {Theme.Colors.text};
                 font-size: {Theme.Font.normal}px;
             }}
 
             QFrame#cameraView {{
-                background: {Theme.Colors.cameraBackground};
-                border: 2px dashed {Theme.Colors.cameraBorder};
-                border-radius: {Theme.Layout.radius}px;
+                background: {Theme.Colors.surface};
             }}
             """
         )
@@ -77,7 +59,7 @@ class MainWindow(QMainWindow):
         if geometry:
             self.restoreGeometry(geometry)
         else:
-            self.resize(800, 600)
+            self.resize(420, 800)
 
     def closeEvent(self, event):
 
